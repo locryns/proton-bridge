@@ -1,0 +1,26 @@
+# Proton Bridge — ARM64, built from source.
+#
+# Workflow:
+#   1. Build:        docker compose -f container/docker-compose.yml build
+#   2. Login once:   docker compose -f container/docker-compose.yml run --rm -it bridge init
+#                    (login → info → exit ; account persists to the volume)
+#   3. Run daemon:   docker compose -f container/docker-compose.yml up -d
+#
+# Ports are bound to 127.0.0.1 only — never exposed off-host.
+
+services:
+  bridge:
+    build:
+      context: ..
+      dockerfile: container/Dockerfile
+    image: protonmail-bridge:3.25.0-arm64-local
+    container_name: protonmail-bridge
+    restart: unless-stopped
+    volumes:
+      - protonmail:/root
+    ports:
+      - "127.0.0.1:1143:143"
+      - "127.0.0.1:1025:25"
+
+volumes:
+  protonmail:

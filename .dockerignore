@@ -1,0 +1,5 @@
+# Keep the Docker build context lean. Version metadata is passed to make via
+# the REVISION/TAG build args, so the .git directory is not needed inside the
+# build (utils/get_revision.sh falls back gracefully).
+.git
+.github
